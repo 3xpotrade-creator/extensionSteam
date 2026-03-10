@@ -12,11 +12,11 @@ window.addEventListener("message", (event) => {
         action: "send_steam_offer",
         payload: event.data.payload
     }, (response) => {
-        // Le respondemos a Angular con el resultado
         window.postMessage({
             type: "P2P_MARKET_OFFER_RESULT",
             success: response?.success,
             message: response?.message,
+            tradeOfferId: response?.tradeOfferId,
             orderId: event.data.payload.orderId
         }, "*");
     });

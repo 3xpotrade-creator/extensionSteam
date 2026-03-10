@@ -1,3 +1,6 @@
+// Importar la lógica independiente del comprador
+try { importScripts("buyer_background.js"); } catch (e) { console.error(e); }
+
 // Background Service Worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "send_steam_offer") {
@@ -103,7 +106,11 @@ async function handleSteamOffer(payload) {
         await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: [RULE_ID] });
 
         if (responseData && responseData.tradeofferid) {
-            return { success: true, message: `¡Oferta #${responseData.tradeofferid} enviada de forma invisible! Solo tienes que aceptarla en tu Celular.` };
+            return {
+                success: true,
+                message: `¡Oferta #${responseData.tradeofferid} enviada de forma invisible! Solo tienes que aceptarla en tu Celular.`,
+                tradeOfferId: responseData.tradeofferid
+            };
         } else {
             return { success: false, message: responseData?.strError || "Error desconocido al procesar la oferta en Steam." };
         }
