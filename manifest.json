@@ -27,7 +27,8 @@
             ],
             "js": [
                 "content.js",
-                "buyer_content.js"
+                "buyer_content.js",
+                "escrow_content.js"
             ]
         }
     ],

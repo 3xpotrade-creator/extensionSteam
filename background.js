@@ -1,6 +1,9 @@
 // Importar la lógica independiente del comprador
 try { importScripts("buyer_background.js"); } catch (e) { console.error(e); }
 
+// Importar la lógica de verificación de Escrow (Trade Hold)
+try { importScripts("escrow_background.js"); } catch (e) { console.error(e); }
+
 // Background Service Worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "send_steam_offer") {
