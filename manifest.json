@@ -14,7 +14,7 @@
         "*://*.steamcommunity.com/*",
         "http://localhost:4200/*",
         "http://localhost:5005/*",
-        "*://inumaf-001-site1.mtempurl.com/*"
+        "*://www.ggcausa.com/*"
     ],
     "background": {
         "service_worker": "background.js"
@@ -23,7 +23,7 @@
         {
             "matches": [
                 "http://localhost:4200/*",
-                "*://inumaf-001-site1.mtempurl.com/*"
+                "*://www.ggcausa.com/*"
             ],
             "js": [
                 "content.js",
