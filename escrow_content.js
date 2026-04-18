@@ -9,8 +9,11 @@ window.addEventListener("message", (event) => {
         console.log("[Escrow Content] 🔍 Solicitud de verificación de Escrow recibida.");
 
         // Pasamos el mensaje al Background Script de forma invisible
+        // Incluimos el JWT token para que el backend pueda identificar al usuario
         chrome.runtime.sendMessage({
-            action: "check_escrow_status"
+            action: "check_escrow_status",
+            jwtToken: event.data.jwtToken || null,
+            expectedSteamId: event.data.expectedSteamId || null
         }, (response) => {
             // Recibimos la respuesta del Background y la devolvemos a Angular
             if (chrome.runtime.lastError) {
@@ -19,6 +22,7 @@ window.addEventListener("message", (event) => {
                     type: "P2P_MARKET_ESCROW_RESULT",
                     success: false,
                     hasEscrow: false,
+                    isTradeBanned: false,
                     daysHeld: 0,
                     message: "La extensión P2P Market no pudo conectarse. ¿Está habilitada?"
                 }, "*");
@@ -28,6 +32,7 @@ window.addEventListener("message", (event) => {
                     type: "P2P_MARKET_ESCROW_RESULT",
                     success: response.success,
                     hasEscrow: response.hasEscrow,
+                    isTradeBanned: response.isTradeBanned || false,
                     daysHeld: response.daysHeld,
                     message: response.message
                 }, "*");

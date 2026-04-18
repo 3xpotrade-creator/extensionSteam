@@ -1,19 +1,14 @@
 {
     "manifest_version": 3,
     "name": "P2P Market Auto-Sender",
-    "version": "1.0",
+    "version": "1.2",
     "description": "Automatiza los envíos de Trade Offers de Steam para vendedores del P2P Market.",
     "permissions": [
-        "tabs",
         "cookies",
-        "storage",
-        "scripting",
         "declarativeNetRequest"
     ],
     "host_permissions": [
         "*://*.steamcommunity.com/*",
-        "http://localhost:4200/*",
-        "http://localhost:5005/*",
         "*://www.ggcausa.com/*"
     ],
     "background": {
@@ -22,7 +17,6 @@
     "content_scripts": [
         {
             "matches": [
-                "http://localhost:4200/*",
                 "*://www.ggcausa.com/*"
             ],
             "js": [
