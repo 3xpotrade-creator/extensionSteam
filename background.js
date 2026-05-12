@@ -4,14 +4,32 @@ try { importScripts("buyer_background.js"); } catch (e) { console.error(e); }
 // Importar la lógica de verificación de Escrow (Trade Hold)
 try { importScripts("escrow_background.js"); } catch (e) { console.error(e); }
 
+const activeOffers = new Set();
+
 // Background Service Worker
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "send_steam_offer") {
+        const orderId = request.payload.orderId;
+
+        // Bloqueo de duplicados en la extensión
+        if (activeOffers.has(orderId)) {
+            console.warn(`[Background] Ya se está procesando la orden #${orderId}. Ignorando duplicado.`);
+            sendResponse({ success: false, message: "Ya hay un proceso de envío en curso para esta orden." });
+            return;
+        }
+
+        activeOffers.add(orderId);
         console.log("[Background] Solicitud de envío recibida:", request.payload);
 
         handleSteamOffer(request.payload)
-            .then(result => sendResponse(result))
-            .catch(err => sendResponse({ success: false, message: err.message }));
+            .then(result => {
+                activeOffers.delete(orderId);
+                sendResponse(result);
+            })
+            .catch(err => {
+                activeOffers.delete(orderId);
+                sendResponse({ success: false, message: err.message });
+            });
 
         return true;
     }

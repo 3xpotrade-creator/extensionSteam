@@ -1,3 +1,5 @@
+let isProcessing = false;
+
 // Escucha mensajes que provienen de la página web (Angular)
 window.addEventListener("message", (event) => {
     // Verificamos que el origen sea nuestra app web
@@ -5,6 +7,12 @@ window.addEventListener("message", (event) => {
         return;
     }
 
+    if (isProcessing) {
+        console.warn("[P2P Market Ext] Ya se está procesando una oferta. Ignorando solicitud duplicada.");
+        return;
+    }
+
+    isProcessing = true;
     console.log("[P2P Market Ext] Mensaje recibido de Angular:", event.data.payload);
 
     // Reenviamos el trabajo pesado al background script de la extensión
@@ -12,6 +20,7 @@ window.addEventListener("message", (event) => {
         action: "send_steam_offer",
         payload: event.data.payload
     }, (response) => {
+        isProcessing = false;
         window.postMessage({
             type: "P2P_MARKET_OFFER_RESULT",
             success: response?.success,
